@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加梯通 - 老楼加装电梯一站式服务平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .logo span {
+            color: #f59e0b;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        
+        /* 英雄区 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #f59e0b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(245,158,11,0.4);
+        }
+        
+        /* 痛点区 */
+        .pain-points {
+            padding: 5rem 5%;
+            background: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e293b;
+        }
+        
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pain-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .pain-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .pain-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        
+        .pain-card p {
+            color: #64748b;
+        }
+        
+        /* 服务区 */
+        .services {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        }
+        
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            color: #475569;
+        }
+        
+        .service-card ul li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        /* 流程区 */
+        .process {
+            padding: 5rem 5%;
+            background: #1e293b;
+            color: white;
+        }
+        
+        .process .section-title {
+            color: white;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* 联系区 */
+        .contact {
+            padding: 5rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+        }
+        
+        .contact-info p {
+            margin: 1rem 0;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 3rem;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* 页脚 */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background: #0f172a;
+            color: #94a3b8;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <div class="logo">加梯<span>通</span></div>
+        <ul class="nav-links">
+            <li><a href="#pain">痛点</a></li>
+            <li><a href="#services">服务</a></li>
+            <li><a href="#process">流程</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+    
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>让老楼焕发新生</h1>
+            <p>专业老楼加装电梯一站式服务平台<br>从咨询到交付，全程无忧</p>
+            <a href="#contact" class="cta-btn">免费咨询</a>
+        </div>
+    </section>
+    
+    <!-- 痛点区 -->
+    <section class="pain-points" id="pain">
+        <h2 class="section-title">老楼居民的痛点</h2>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <div class="pain-icon">🏃</div>
+                <h3>爬楼难</h3>
+                <p>老年人、行动不便者每日爬楼苦不堪言，出行受限</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">🏠</div>
+                <h3>房产贬值</h3>
+                <p>无电梯老楼市场价值远低于同地段电梯房</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">📋</div>
+                <h3>流程复杂</h3>
+                <p>审批、筹资、施工，环节多、周期长、协调难</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">💰</div>
+                <h3>资金筹措</h3>
+                <p>住户分摊比例难达成一致，资金筹集困难</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 服务区 -->
+    <section class="services" id="services">
+        <h2 class="section-title">我们的服务</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>📐 前期咨询</h3>
+                <ul>
+                    <li>现场勘查与可行性评估</li>
+                    <li>政策解读与补贴申请</li>
+                    <li>初步方案设计</li>
+                    <li>费用预算与分摊建议</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>🤝 协调服务</h3>
+                <ul>
+                    <li>住户意见征集与沟通</li>
+                    <li>邻里协调与矛盾化解</li>
+                    <li>投票组织与公示</li>
+                    <li>合同起草与签署</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>🔧 工程实施</h3>
+                <ul>
+                    <li>正规厂家电梯采购</li>
+                    <li>专业施工团队</li>
+                    <li>质量监督与验收</li>
+                    <li>售后维保服务</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 流程区 -->
+    <section class="process" id="process">
+        <h2 class="section-title">服务流程</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>免费咨询</h4>
+                <p>了解需求，现场勘查</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>方案设计</h4>
+                <p>定制方案，费用测算</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>协调签约</h4>
+                <p>住户沟通，合同签署</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>申报审批</h4>
+                <p>手续办理，补贴申请</p>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <h4>施工交付</h4>
+                <p>专业施工，验收交付</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 联系区 -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">开始您的加梯之旅</h2>
+        <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 2rem;">专业团队，全程服务，让加梯不再是难题</p>
+        <div class="contact-info">
+            <p>📱 微信：13601137518</p>
+            <p>📞 电话：13601137518</p>
+            <p>📍 服务区域：北京市顺义区后沙峪地区</p>
+        </div>
+        <a href="#" class="contact-btn">立即咨询</a>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 加梯通 - 老楼加装电梯一站式服务平台</p>
+    </footer>
+</body>
+</html>
